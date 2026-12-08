@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>8月32日 ― カレンダーにない日（試作版）</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+  <!-- タイトル画面 -->
+  <section id="titleScreen" class="screen active">
+    <div class="title-inner">
+      <p class="title-sub">AUGUST 32ND ― THE DAY THAT IS NOT ON THE CALENDAR</p>
+      <h1 class="title-main">8月32日</h1>
+      <p class="title-catch">カレンダーにない日</p>
+      <p class="title-desc">毎年1日だけ紛れ込む、存在しない日。<br>その日に消えた人は「最初からいなかったこと」になる。<br>序章＋第1章「数える者」試作版</p>
+      <div class="title-buttons">
+        <button id="btnStart" class="btn-main">はじめから</button>
+        <button id="btnContinue" class="btn-sub">つづきから</button>
+        <button id="btnTitleRecords" class="btn-sub">記録を見る</button>
+      </div>
+      <p class="title-note">音は出ません。進行は端末に保存されます。</p>
+    </div>
+  </section>
+
+  <!-- ゲーム画面 -->
+  <section id="gameScreen" class="screen">
+    <div class="game-top">
+      <span id="chapterLabel">序章</span>
+      <div class="game-menu">
+        <button id="btnRecords" class="btn-mini">記録</button>
+        <button id="btnLog" class="btn-mini">ログ</button>
+        <button id="btnSave" class="btn-mini">セーブ</button>
+        <button id="btnToTitle" class="btn-mini">タイトル</button>
+      </div>
+    </div>
+    <div id="stage">
+      <img id="charImg" src="" alt="">
+      <div id="recordToast"></div>
+    </div>
+    <div id="choices"></div>
+    <div id="dialogue">
+      <div id="speaker"></div>
+      <p id="text"></p>
+      <div id="nextMark">▼</div>
+    </div>
+  </section>
+
+  <!-- 終了画面 -->
+  <section id="endScreen" class="screen">
+    <div class="end-inner">
+      <p class="end-sub">TRIAL END</p>
+      <h2 class="end-main">第1章「数える者」 ― 終わり</h2>
+      <p id="endRecords" class="end-records"></p>
+      <p class="end-desc">日付は、まだ進んでいない。<br>第2章「描く者」は制作中です。</p>
+      <div class="title-buttons">
+        <button id="btnEndRecords" class="btn-sub">記録を見る</button>
+        <button id="btnEndTitle" class="btn-main">タイトルへ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 記録モーダル -->
+  <div id="recordsModal" class="modal">
+    <div class="modal-box">
+      <h3>記録台帳</h3>
+      <div id="recordsList"></div>
+      <button id="btnCloseRecords" class="btn-main">閉じる</button>
+    </div>
+  </div>
+
+  <!-- ログモーダル -->
+  <div id="logModal" class="modal">
+    <div class="modal-box">
+      <h3>ログ</h3>
+      <div id="logList"></div>
+      <button id="btnCloseLog" class="btn-main">閉じる</button>
+    </div>
+  </div>
+</div>
+<script src="script.js?v=1"></script>
+</body>
+</html>

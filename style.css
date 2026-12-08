@@ -1,0 +1,74 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#e8e6df; --paper:#f2efe6; --bg:#0d1220; --bg2:#141b31;
+  --accent:#b03a3a; --line:#3a4364; --dim:#9aa3bd;
+}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  -webkit-tap-highlight-color:transparent;
+}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;position:relative;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.screen{display:none;min-height:100dvh;flex-direction:column}
+.screen.active{display:flex}
+
+/* タイトル */
+#titleScreen{justify-content:center;align-items:center;text-align:center;padding:32px 24px;
+  background:
+    linear-gradient(180deg,rgba(13,18,32,.82),rgba(13,18,32,.94)),
+    repeating-linear-gradient(90deg,transparent 0 46px,rgba(232,230,223,.05) 46px 47px),
+    repeating-linear-gradient(0deg,transparent 0 46px,rgba(232,230,223,.05) 46px 47px),
+    var(--bg2);}
+.title-sub{font-size:10px;letter-spacing:.28em;color:var(--dim);margin-bottom:18px}
+.title-main{font-size:64px;letter-spacing:.12em;font-weight:600;color:var(--paper)}
+.title-catch{font-size:16px;letter-spacing:.5em;color:var(--accent);margin:10px 0 26px;font-weight:700}
+.title-desc{font-size:13px;line-height:2;color:var(--dim);margin-bottom:34px}
+.title-buttons{display:flex;flex-direction:column;gap:12px;width:min(300px,80vw);margin:0 auto}
+.btn-main,.btn-sub{font-family:inherit;font-size:15px;letter-spacing:.2em;padding:14px 10px;cursor:pointer;border:1px solid var(--line)}
+.btn-main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-sub{background:transparent;color:var(--ink)}
+.btn-main:active,.btn-sub:active{opacity:.75}
+.title-note{margin-top:26px;font-size:11px;color:var(--dim)}
+
+/* ゲーム */
+.game-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+#chapterLabel{font-size:12px;letter-spacing:.24em;color:var(--dim)}
+.game-menu{display:flex;gap:6px}
+.btn-mini{font-family:inherit;font-size:11px;letter-spacing:.1em;padding:6px 10px;background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+#stage{position:relative;flex:1;min-height:300px;background:#05070d;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+#charImg{max-height:100%;max-width:100%;object-fit:contain;display:none}
+#recordToast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(13,18,32,.92);border:1px solid var(--accent);color:var(--paper);
+  font-size:12px;letter-spacing:.14em;padding:9px 16px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+#recordToast.show{opacity:1}
+#choices{display:none;flex-direction:column;gap:10px;padding:16px}
+#choices.show{display:flex}
+#choices button{font-family:inherit;font-size:14px;letter-spacing:.12em;padding:14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);cursor:pointer;text-align:left}
+#choices button:active{border-color:var(--accent)}
+#dialogue{border-top:1px solid var(--line);background:rgba(10,13,24,.97);padding:18px 20px 26px;min-height:168px;cursor:pointer;position:relative}
+#speaker{font-size:13px;letter-spacing:.3em;color:var(--accent);font-weight:700;min-height:18px;margin-bottom:8px}
+#text{font-size:16px;line-height:1.95;letter-spacing:.04em;white-space:pre-wrap}
+#nextMark{position:absolute;right:18px;bottom:10px;font-size:10px;color:var(--dim);animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* 終了 */
+#endScreen{justify-content:center;align-items:center;text-align:center;padding:32px 24px;
+  background:linear-gradient(180deg,rgba(13,18,32,.86),rgba(13,18,32,.97)),center/cover no-repeat}
+.end-sub{font-size:10px;letter-spacing:.3em;color:var(--dim);margin-bottom:14px}
+.end-main{font-size:22px;letter-spacing:.1em;color:var(--paper);margin-bottom:20px}
+.end-records{font-size:14px;color:var(--accent);letter-spacing:.14em;margin-bottom:16px}
+.end-desc{font-size:13px;line-height:2;color:var(--dim);margin-bottom:30px}
+
+/* モーダル */
+.modal{display:none;position:fixed;inset:0;background:rgba(3,4,8,.8);z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--line);width:min(480px,94vw);max-height:82dvh;overflow:auto;padding:22px}
+.modal-box h3{font-size:15px;letter-spacing:.3em;margin-bottom:16px;color:var(--paper)}
+.rec-item{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+.rec-item .rec-name{font-size:14px;letter-spacing:.08em;color:var(--paper)}
+.rec-item .rec-desc{font-size:12px;line-height:1.8;color:var(--dim);margin-top:5px}
+.rec-item.locked{opacity:.45}
+.rec-item.locked .rec-name{color:var(--dim)}
+.log-item{font-size:13px;line-height:1.8;margin-bottom:10px}
+.log-item .log-name{color:var(--accent);font-size:11px;letter-spacing:.2em}
+.modal-box .btn-main{width:100%;margin-top:8px}
